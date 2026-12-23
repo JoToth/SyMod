@@ -1,0 +1,592 @@
+
+add_library(symod_stateful_zero_v1_test_plugin MODULE plugins/stateful_zero_v1_plugin.cpp)
+target_link_libraries(symod_stateful_zero_v1_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_zero_v1_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_stateful_zero_v2_test_plugin MODULE plugins/stateful_zero_v2_plugin.cpp)
+target_link_libraries(symod_stateful_zero_v2_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_zero_v2_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_stateful_reload_v1_test_plugin MODULE plugins/stateful_reload_v1_plugin.cpp)
+target_link_libraries(symod_stateful_reload_v1_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_reload_v1_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_stateful_downgrade_v25_test_plugin MODULE plugins/stateful_downgrade_v25_plugin.cpp)
+target_link_libraries(symod_stateful_downgrade_v25_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_downgrade_v25_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_stateful_downgrade_v24_test_plugin MODULE plugins/stateful_downgrade_v24_plugin.cpp)
+target_link_libraries(symod_stateful_downgrade_v24_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_downgrade_v24_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_stateful_downgrade_v23_test_plugin MODULE plugins/stateful_downgrade_v23_plugin.cpp)
+target_link_libraries(symod_stateful_downgrade_v23_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_downgrade_v23_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_stateful_reload_v2_test_plugin MODULE plugins/stateful_reload_v2_plugin.cpp)
+target_link_libraries(symod_stateful_reload_v2_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_reload_v2_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_stateful_reload_import_observer_v2_test_plugin MODULE plugins/stateful_reload_import_observer_v2_plugin.cpp)
+target_link_libraries(symod_stateful_reload_import_observer_v2_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_reload_import_observer_v2_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_stateful_reload_no_state_v2_test_plugin MODULE plugins/stateful_reload_no_state_v2_plugin.cpp)
+target_link_libraries(symod_stateful_reload_no_state_v2_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_reload_no_state_v2_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_stateful_reload_invalid_state_api_test_plugin MODULE plugins/stateful_reload_invalid_state_api_plugin.cpp)
+target_link_libraries(symod_stateful_reload_invalid_state_api_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_reload_invalid_state_api_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_stateful_reload_schema_v2_test_plugin MODULE plugins/stateful_reload_schema_v2_plugin.cpp)
+target_link_libraries(symod_stateful_reload_schema_v2_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_reload_schema_v2_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_stateful_reload_short_write_v1_test_plugin MODULE plugins/stateful_reload_short_write_v1_plugin.cpp)
+target_link_libraries(symod_stateful_reload_short_write_v1_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_reload_short_write_v1_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_stateful_reload_rollback_v1_test_plugin MODULE plugins/stateful_reload_rollback_v1_plugin.cpp)
+target_link_libraries(symod_stateful_reload_rollback_v1_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_reload_rollback_v1_test_plugin PROPERTIES PREFIX "")
+
+
+add_library(symod_stateful_reload_rollback_import_failure_v1_test_plugin MODULE plugins/stateful_reload_rollback_import_failure_v1_plugin.cpp)
+target_link_libraries(symod_stateful_reload_rollback_import_failure_v1_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_reload_rollback_import_failure_v1_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_stateful_reload_rollback_import_failure_candidate_test_plugin MODULE plugins/stateful_reload_rollback_import_failure_candidate_plugin.cpp)
+target_link_libraries(symod_stateful_reload_rollback_import_failure_candidate_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_reload_rollback_import_failure_candidate_test_plugin PROPERTIES PREFIX "")
+add_library(symod_stateful_reload_rollback_start_failure_candidate_test_plugin MODULE plugins/stateful_reload_rollback_start_failure_candidate_plugin.cpp)
+target_link_libraries(symod_stateful_reload_rollback_start_failure_candidate_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_stateful_reload_rollback_start_failure_candidate_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_reload_v1_test_plugin MODULE plugins/reload_v1_plugin.cpp)
+target_link_libraries(symod_reload_v1_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_reload_v1_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_reload_v2_test_plugin MODULE plugins/reload_v2_plugin.cpp)
+target_link_libraries(symod_reload_v2_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_reload_v2_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_reload_failing_stop_v1_test_plugin MODULE plugins/reload_failing_stop_v1_plugin.cpp)
+target_link_libraries(symod_reload_failing_stop_v1_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_reload_failing_stop_v1_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_reload_stop_failure_candidate_test_plugin MODULE plugins/reload_stop_failure_candidate_plugin.cpp)
+target_link_libraries(symod_reload_stop_failure_candidate_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_reload_stop_failure_candidate_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_reload_start_failure_candidate_test_plugin MODULE plugins/reload_start_failure_candidate_plugin.cpp)
+target_link_libraries(symod_reload_start_failure_candidate_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_reload_start_failure_candidate_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_reload_rollback_failure_v1_test_plugin MODULE plugins/reload_rollback_failure_v1_plugin.cpp)
+target_link_libraries(symod_reload_rollback_failure_v1_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_reload_rollback_failure_v1_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_reload_rollback_failure_candidate_test_plugin MODULE plugins/reload_rollback_failure_candidate_plugin.cpp)
+target_link_libraries(symod_reload_rollback_failure_candidate_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_reload_rollback_failure_candidate_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_reload_missing_dependency_test_plugin MODULE plugins/reload_missing_dependency_plugin.cpp)
+target_link_libraries(symod_reload_missing_dependency_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_reload_missing_dependency_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_reload_version_mismatch_test_plugin MODULE plugins/reload_version_mismatch_plugin.cpp)
+target_link_libraries(symod_reload_version_mismatch_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_reload_version_mismatch_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_reload_reverse_dependent_incompatible_provider_test_plugin MODULE plugins/reload_reverse_dependent_incompatible_provider_plugin.cpp)
+target_link_libraries(symod_reload_reverse_dependent_incompatible_provider_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_reload_reverse_dependent_incompatible_provider_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_valid_test_plugin MODULE plugins/valid_plugin.cpp)
+target_link_libraries(symod_valid_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_valid_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_pre_admission_execution_test_plugin MODULE plugins/pre_admission_execution_plugin.cpp)
+target_link_libraries(symod_pre_admission_execution_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_pre_admission_execution_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_throwing_start_test_plugin MODULE plugins/throwing_start_plugin.cpp)
+target_link_libraries(symod_throwing_start_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_throwing_start_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_throwing_stop_test_plugin MODULE plugins/throwing_stop_plugin.cpp)
+target_link_libraries(symod_throwing_stop_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_throwing_stop_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_invalid_compatibility_api_test_plugin MODULE plugins/invalid_compatibility_api_plugin.cpp)
+target_link_libraries(symod_invalid_compatibility_api_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_invalid_compatibility_api_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_throwing_compatibility_test_plugin MODULE plugins/throwing_compatibility_plugin.cpp)
+target_link_libraries(symod_throwing_compatibility_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_throwing_compatibility_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_dependent_test_plugin MODULE plugins/dependent_plugin.cpp)
+target_link_libraries(symod_dependent_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_dependent_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_dependency_graph_a_test_plugin MODULE plugins/dependency_graph_a_plugin.cpp)
+target_link_libraries(symod_dependency_graph_a_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_dependency_graph_a_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_dependency_graph_b_test_plugin MODULE plugins/dependency_graph_b_plugin.cpp)
+target_link_libraries(symod_dependency_graph_b_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_dependency_graph_b_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_dependency_graph_c_test_plugin MODULE plugins/dependency_graph_c_plugin.cpp)
+target_link_libraries(symod_dependency_graph_c_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_dependency_graph_c_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_dependency_graph_d_test_plugin MODULE plugins/dependency_graph_d_plugin.cpp)
+target_link_libraries(symod_dependency_graph_d_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_dependency_graph_d_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_empty_dependency_test_plugin MODULE plugins/empty_dependency_plugin.cpp)
+target_link_libraries(symod_empty_dependency_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_empty_dependency_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_null_dependency_array_test_plugin MODULE plugins/null_dependency_array_plugin.cpp)
+target_link_libraries(symod_null_dependency_array_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_null_dependency_array_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_null_dependency_entry_test_plugin MODULE plugins/null_dependency_entry_plugin.cpp)
+target_link_libraries(symod_null_dependency_entry_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_null_dependency_entry_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_self_dependent_test_plugin MODULE plugins/self_dependent_plugin.cpp)
+target_link_libraries(symod_self_dependent_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_self_dependent_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_cycle_a_test_plugin MODULE plugins/cycle_a_plugin.cpp)
+target_link_libraries(symod_cycle_a_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_cycle_a_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_cycle_b_test_plugin MODULE plugins/cycle_b_plugin.cpp)
+target_link_libraries(symod_cycle_b_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_cycle_b_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_duplicate_dependency_test_plugin MODULE plugins/duplicate_dependency_plugin.cpp)
+target_link_libraries(symod_duplicate_dependency_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_duplicate_dependency_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_contract_version_provider_test_plugin MODULE plugins/contract_version_provider_plugin.cpp)
+target_link_libraries(symod_contract_version_provider_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_contract_version_provider_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_contract_version_min_unsatisfied_test_plugin MODULE plugins/contract_version_min_unsatisfied_plugin.cpp)
+target_link_libraries(symod_contract_version_min_unsatisfied_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_contract_version_min_unsatisfied_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_contract_version_exact_lower_test_plugin MODULE plugins/contract_version_exact_lower_plugin.cpp)
+target_link_libraries(symod_contract_version_exact_lower_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_contract_version_exact_lower_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_contract_version_exact_higher_test_plugin MODULE plugins/contract_version_exact_higher_plugin.cpp)
+target_link_libraries(symod_contract_version_exact_higher_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_contract_version_exact_higher_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_contract_version_exact_match_test_plugin MODULE plugins/contract_version_exact_match_plugin.cpp)
+target_link_libraries(symod_contract_version_exact_match_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_contract_version_exact_match_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_combined_version_plugin_mismatch_test_plugin MODULE plugins/combined_version_plugin_mismatch_plugin.cpp)
+target_link_libraries(symod_combined_version_plugin_mismatch_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_combined_version_plugin_mismatch_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_combined_version_contract_mismatch_test_plugin MODULE plugins/combined_version_contract_mismatch_plugin.cpp)
+target_link_libraries(symod_combined_version_contract_mismatch_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_combined_version_contract_mismatch_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_combined_version_match_test_plugin MODULE plugins/combined_version_match_plugin.cpp)
+target_link_libraries(symod_combined_version_match_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_combined_version_match_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_plugin_version_min_unsatisfied_test_plugin MODULE plugins/plugin_version_min_unsatisfied_plugin.cpp)
+target_link_libraries(symod_plugin_version_min_unsatisfied_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_plugin_version_min_unsatisfied_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_plugin_version_exact_lower_test_plugin MODULE plugins/plugin_version_exact_lower_plugin.cpp)
+target_link_libraries(symod_plugin_version_exact_lower_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_plugin_version_exact_lower_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_plugin_version_exact_higher_test_plugin MODULE plugins/plugin_version_exact_higher_plugin.cpp)
+target_link_libraries(symod_plugin_version_exact_higher_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_plugin_version_exact_higher_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_plugin_version_exact_match_test_plugin MODULE plugins/plugin_version_exact_match_plugin.cpp)
+target_link_libraries(symod_plugin_version_exact_match_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_plugin_version_exact_match_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_unversioned_provider_test_plugin MODULE plugins/unversioned_provider_plugin.cpp)
+target_link_libraries(symod_unversioned_provider_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_unversioned_provider_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_plugin_version_min_missing_provider_version_test_plugin MODULE plugins/plugin_version_min_missing_provider_version_plugin.cpp)
+target_link_libraries(symod_plugin_version_min_missing_provider_version_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_plugin_version_min_missing_provider_version_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_attributed_unversioned_provider_test_plugin MODULE plugins/attributed_unversioned_provider_plugin.cpp)
+target_link_libraries(symod_attributed_unversioned_provider_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_attributed_unversioned_provider_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_plugin_version_min_nonmatching_attribute_test_plugin MODULE plugins/plugin_version_min_nonmatching_attribute_plugin.cpp)
+target_link_libraries(symod_plugin_version_min_nonmatching_attribute_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_plugin_version_min_nonmatching_attribute_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_invalid_requirement_abi_test_plugin MODULE plugins/invalid_requirement_abi_plugin.cpp)
+target_link_libraries(symod_invalid_requirement_abi_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_invalid_requirement_abi_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_invalid_requirement_size_test_plugin MODULE plugins/invalid_requirement_size_plugin.cpp)
+target_link_libraries(symod_invalid_requirement_size_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_invalid_requirement_size_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_invalid_release_requirement_flags_test_plugin MODULE plugins/invalid_release_requirement_flags_plugin.cpp)
+target_link_libraries(symod_invalid_release_requirement_flags_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_invalid_release_requirement_flags_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_invalid_test_plugin MODULE plugins/invalid_plugin.cpp)
+set_target_properties(symod_invalid_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_incompatible_test_plugin MODULE plugins/incompatible_plugin.cpp)
+target_link_libraries(symod_incompatible_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_incompatible_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_failing_lifecycle_test_plugin MODULE plugins/failing_lifecycle_plugin.cpp)
+target_link_libraries(symod_failing_lifecycle_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_failing_lifecycle_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_failing_stop_test_plugin MODULE plugins/failing_stop_plugin.cpp)
+target_link_libraries(symod_failing_stop_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_failing_stop_test_plugin PROPERTIES PREFIX "")
+
+
+add_library(symod_shutdown_a_test_plugin MODULE plugins/shutdown_a_plugin.cpp)
+target_link_libraries(symod_shutdown_a_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_shutdown_a_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_shutdown_b_test_plugin MODULE plugins/shutdown_b_plugin.cpp)
+target_link_libraries(symod_shutdown_b_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_shutdown_b_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_shutdown_failing_b_test_plugin MODULE plugins/shutdown_failing_b_plugin.cpp)
+target_link_libraries(symod_shutdown_failing_b_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_shutdown_failing_b_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_shutdown_c_test_plugin MODULE plugins/shutdown_c_plugin.cpp)
+target_link_libraries(symod_shutdown_c_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_shutdown_c_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_null_descriptor_test_plugin MODULE plugins/null_descriptor_plugin.cpp)
+target_link_libraries(symod_null_descriptor_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_null_descriptor_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_null_start_callback_test_plugin MODULE plugins/null_start_callback_plugin.cpp)
+target_link_libraries(symod_null_start_callback_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_null_start_callback_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_null_stop_callback_test_plugin MODULE plugins/null_stop_callback_plugin.cpp)
+target_link_libraries(symod_null_stop_callback_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_null_stop_callback_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_null_plugin_id_test_plugin MODULE plugins/null_plugin_id_plugin.cpp)
+target_link_libraries(symod_null_plugin_id_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_null_plugin_id_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_empty_plugin_id_test_plugin MODULE plugins/empty_plugin_id_plugin.cpp)
+target_link_libraries(symod_empty_plugin_id_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_empty_plugin_id_test_plugin PROPERTIES PREFIX "")
+
+add_library(symod_null_plugin_name_test_plugin MODULE plugins/null_plugin_name_plugin.cpp)
+target_link_libraries(symod_null_plugin_name_test_plugin PRIVATE SyMod::symod)
+set_target_properties(symod_null_plugin_name_test_plugin PROPERTIES PREFIX "")
+
+add_executable(symod_tests observability_tests.cpp active_call_gate_tests.cpp lifecycle_coordinator_tests.cpp manager_state_coordinator_tests.cpp generic_planning_tests.cpp attribute_pack_tests.cpp shared_library_tests.cpp plugin_contract_tests.cpp plugin_lifecycle_tests.cpp plugin_manager_tests.cpp plugin_manager_api_contract_tests.cpp plugin_manager_concurrency_tests.cpp plugin_manager_move_concurrency_tests.cpp plugin_manager_stress_tests.cpp plugin_manager_state_coordination_tests.cpp plugin_call_handle_tests.cpp plugin_artifact_watcher_tests.cpp reload_policy_tests.cpp artifact_migration_planner_tests.cpp release_compatibility_planner_tests.cpp release_state_compatibility_planner_tests.cpp state_migration_planner_tests.cpp live_change_planner_tests.cpp live_change_executor_tests.cpp live_change_host_tests.cpp live_change_orchestrator_tests.cpp trust_policy_tests.cpp trust_admission_tests.cpp trust_manifest_tests.cpp trust_manifest_binding_tests.cpp trust_envelope_tests.cpp certificate_chain_verifier_tests.cpp signature_verifier_tests.cpp plugin_load_admission_tests.cpp)
+target_sources(symod_tests PRIVATE signed_manifest_codec_tests.cpp opened_artifact_tests.cpp)
+if(SYMOD_ENABLE_COVERAGE)
+  target_compile_definitions(symod_tests PRIVATE SYMOD_TEST_GCOV=1)
+endif()
+target_link_libraries(symod_tests PRIVATE SyMod::symod Catch2::Catch2WithMain)
+if(SYMOD_BUILD_OPENSSL_TRUST_BACKEND)
+  target_sources(symod_tests PRIVATE openssl_trust_backend_tests.cpp artifact_digest_verifier_tests.cpp)
+  target_link_libraries(symod_tests PRIVATE SyMod::openssl_trust_backend)
+  target_compile_definitions(symod_tests PRIVATE
+    SYMOD_TRUST_FIXTURE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/fixtures/trust"
+  )
+endif()
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  target_compile_options(symod_tests PRIVATE -fno-access-control)
+else()
+  message(FATAL_ERROR "SyMod white-box tests require a compiler with -fno-access-control support")
+endif()
+target_compile_options(symod_tests PRIVATE -Wall -Wextra -Wpedantic)
+
+
+target_compile_definitions(symod_tests PRIVATE
+  SYMOD_STATEFUL_ZERO_V1_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_zero_v1_test_plugin>"
+  SYMOD_STATEFUL_ZERO_V2_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_zero_v2_test_plugin>"
+  SYMOD_STATEFUL_RELOAD_V1_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_reload_v1_test_plugin>"
+  SYMOD_STATEFUL_DOWNGRADE_V25_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_downgrade_v25_test_plugin>"
+  SYMOD_STATEFUL_DOWNGRADE_V24_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_downgrade_v24_test_plugin>"
+  SYMOD_STATEFUL_DOWNGRADE_V23_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_downgrade_v23_test_plugin>"
+  SYMOD_STATEFUL_RELOAD_V2_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_reload_v2_test_plugin>"
+  SYMOD_STATEFUL_RELOAD_IMPORT_OBSERVER_V2_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_reload_import_observer_v2_test_plugin>"
+  SYMOD_STATEFUL_RELOAD_NO_STATE_V2_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_reload_no_state_v2_test_plugin>"
+  SYMOD_STATEFUL_RELOAD_INVALID_STATE_API_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_reload_invalid_state_api_test_plugin>"
+  SYMOD_STATEFUL_RELOAD_SCHEMA_V2_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_reload_schema_v2_test_plugin>"
+  SYMOD_STATEFUL_RELOAD_SHORT_WRITE_V1_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_reload_short_write_v1_test_plugin>"
+  SYMOD_STATEFUL_RELOAD_ROLLBACK_V1_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_reload_rollback_v1_test_plugin>"
+  SYMOD_STATEFUL_RELOAD_ROLLBACK_START_FAILURE_CANDIDATE_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_reload_rollback_start_failure_candidate_test_plugin>"
+  SYMOD_STATEFUL_RELOAD_ROLLBACK_IMPORT_FAILURE_V1_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_reload_rollback_import_failure_v1_test_plugin>"
+  SYMOD_STATEFUL_RELOAD_ROLLBACK_IMPORT_FAILURE_CANDIDATE_PLUGIN_PATH="$<TARGET_FILE:symod_stateful_reload_rollback_import_failure_candidate_test_plugin>"
+  SYMOD_RELOAD_V1_PLUGIN_PATH="$<TARGET_FILE:symod_reload_v1_test_plugin>"
+  SYMOD_RELOAD_V2_PLUGIN_PATH="$<TARGET_FILE:symod_reload_v2_test_plugin>"
+  SYMOD_RELOAD_FAILING_STOP_V1_PLUGIN_PATH="$<TARGET_FILE:symod_reload_failing_stop_v1_test_plugin>"
+  SYMOD_RELOAD_STOP_FAILURE_CANDIDATE_PLUGIN_PATH="$<TARGET_FILE:symod_reload_stop_failure_candidate_test_plugin>"
+  SYMOD_RELOAD_START_FAILURE_CANDIDATE_PLUGIN_PATH="$<TARGET_FILE:symod_reload_start_failure_candidate_test_plugin>"
+  SYMOD_RELOAD_ROLLBACK_FAILURE_V1_PLUGIN_PATH="$<TARGET_FILE:symod_reload_rollback_failure_v1_test_plugin>"
+  SYMOD_RELOAD_ROLLBACK_FAILURE_CANDIDATE_PLUGIN_PATH="$<TARGET_FILE:symod_reload_rollback_failure_candidate_test_plugin>"
+  SYMOD_RELOAD_MISSING_DEPENDENCY_PLUGIN_PATH="$<TARGET_FILE:symod_reload_missing_dependency_test_plugin>"
+  SYMOD_RELOAD_VERSION_MISMATCH_PLUGIN_PATH="$<TARGET_FILE:symod_reload_version_mismatch_test_plugin>"
+  SYMOD_RELOAD_REVERSE_DEPENDENT_INCOMPATIBLE_PROVIDER_PLUGIN_PATH="$<TARGET_FILE:symod_reload_reverse_dependent_incompatible_provider_test_plugin>"
+  SYMOD_VALID_PLUGIN_PATH="$<TARGET_FILE:symod_valid_test_plugin>"
+  SYMOD_PRE_ADMISSION_EXECUTION_PLUGIN_PATH="$<TARGET_FILE:symod_pre_admission_execution_test_plugin>"
+  SYMOD_INVALID_COMPATIBILITY_API_PLUGIN_PATH="$<TARGET_FILE:symod_invalid_compatibility_api_test_plugin>"
+  SYMOD_THROWING_COMPATIBILITY_PLUGIN_PATH="$<TARGET_FILE:symod_throwing_compatibility_test_plugin>"
+  SYMOD_DEPENDENT_PLUGIN_PATH="$<TARGET_FILE:symod_dependent_test_plugin>"
+  SYMOD_DEPENDENCY_GRAPH_A_PLUGIN_PATH="$<TARGET_FILE:symod_dependency_graph_a_test_plugin>"
+  SYMOD_DEPENDENCY_GRAPH_B_PLUGIN_PATH="$<TARGET_FILE:symod_dependency_graph_b_test_plugin>"
+  SYMOD_DEPENDENCY_GRAPH_C_PLUGIN_PATH="$<TARGET_FILE:symod_dependency_graph_c_test_plugin>"
+  SYMOD_DEPENDENCY_GRAPH_D_PLUGIN_PATH="$<TARGET_FILE:symod_dependency_graph_d_test_plugin>"
+  SYMOD_EMPTY_DEPENDENCY_PLUGIN_PATH="$<TARGET_FILE:symod_empty_dependency_test_plugin>"
+  SYMOD_NULL_DEPENDENCY_ARRAY_PLUGIN_PATH="$<TARGET_FILE:symod_null_dependency_array_test_plugin>"
+  SYMOD_NULL_DEPENDENCY_ENTRY_PLUGIN_PATH="$<TARGET_FILE:symod_null_dependency_entry_test_plugin>"
+  SYMOD_SELF_DEPENDENT_PLUGIN_PATH="$<TARGET_FILE:symod_self_dependent_test_plugin>"
+  SYMOD_CYCLE_A_PLUGIN_PATH="$<TARGET_FILE:symod_cycle_a_test_plugin>"
+  SYMOD_CYCLE_B_PLUGIN_PATH="$<TARGET_FILE:symod_cycle_b_test_plugin>"
+  SYMOD_DUPLICATE_DEPENDENCY_PLUGIN_PATH="$<TARGET_FILE:symod_duplicate_dependency_test_plugin>"
+  SYMOD_CONTRACT_VERSION_PROVIDER_PLUGIN_PATH="$<TARGET_FILE:symod_contract_version_provider_test_plugin>"
+  SYMOD_CONTRACT_VERSION_MIN_UNSATISFIED_PLUGIN_PATH="$<TARGET_FILE:symod_contract_version_min_unsatisfied_test_plugin>"
+  SYMOD_CONTRACT_VERSION_EXACT_LOWER_PLUGIN_PATH="$<TARGET_FILE:symod_contract_version_exact_lower_test_plugin>"
+  SYMOD_CONTRACT_VERSION_EXACT_HIGHER_PLUGIN_PATH="$<TARGET_FILE:symod_contract_version_exact_higher_test_plugin>"
+  SYMOD_CONTRACT_VERSION_EXACT_MATCH_PLUGIN_PATH="$<TARGET_FILE:symod_contract_version_exact_match_test_plugin>"
+  SYMOD_COMBINED_VERSION_PLUGIN_MISMATCH_PLUGIN_PATH="$<TARGET_FILE:symod_combined_version_plugin_mismatch_test_plugin>"
+  SYMOD_COMBINED_VERSION_CONTRACT_MISMATCH_PLUGIN_PATH="$<TARGET_FILE:symod_combined_version_contract_mismatch_test_plugin>"
+  SYMOD_COMBINED_VERSION_MATCH_PLUGIN_PATH="$<TARGET_FILE:symod_combined_version_match_test_plugin>"
+  SYMOD_PLUGIN_VERSION_MIN_UNSATISFIED_PLUGIN_PATH="$<TARGET_FILE:symod_plugin_version_min_unsatisfied_test_plugin>"
+  SYMOD_PLUGIN_VERSION_EXACT_LOWER_PLUGIN_PATH="$<TARGET_FILE:symod_plugin_version_exact_lower_test_plugin>"
+  SYMOD_PLUGIN_VERSION_EXACT_HIGHER_PLUGIN_PATH="$<TARGET_FILE:symod_plugin_version_exact_higher_test_plugin>"
+  SYMOD_PLUGIN_VERSION_EXACT_MATCH_PLUGIN_PATH="$<TARGET_FILE:symod_plugin_version_exact_match_test_plugin>"
+  SYMOD_UNVERSIONED_PROVIDER_PLUGIN_PATH="$<TARGET_FILE:symod_unversioned_provider_test_plugin>"
+  SYMOD_PLUGIN_VERSION_MIN_MISSING_PROVIDER_VERSION_PLUGIN_PATH="$<TARGET_FILE:symod_plugin_version_min_missing_provider_version_test_plugin>"
+  SYMOD_ATTRIBUTED_UNVERSIONED_PROVIDER_PLUGIN_PATH="$<TARGET_FILE:symod_attributed_unversioned_provider_test_plugin>"
+  SYMOD_PLUGIN_VERSION_MIN_NONMATCHING_ATTRIBUTE_PLUGIN_PATH="$<TARGET_FILE:symod_plugin_version_min_nonmatching_attribute_test_plugin>"
+  SYMOD_INVALID_REQUIREMENT_ABI_PLUGIN_PATH="$<TARGET_FILE:symod_invalid_requirement_abi_test_plugin>"
+  SYMOD_NULL_DESCRIPTOR_PLUGIN_PATH="$<TARGET_FILE:symod_null_descriptor_test_plugin>"
+  SYMOD_NULL_START_CALLBACK_PLUGIN_PATH="$<TARGET_FILE:symod_null_start_callback_test_plugin>"
+  SYMOD_NULL_STOP_CALLBACK_PLUGIN_PATH="$<TARGET_FILE:symod_null_stop_callback_test_plugin>"
+  SYMOD_NULL_PLUGIN_ID_PLUGIN_PATH="$<TARGET_FILE:symod_null_plugin_id_test_plugin>"
+  SYMOD_EMPTY_PLUGIN_ID_PLUGIN_PATH="$<TARGET_FILE:symod_empty_plugin_id_test_plugin>"
+  SYMOD_NULL_PLUGIN_NAME_PLUGIN_PATH="$<TARGET_FILE:symod_null_plugin_name_test_plugin>"
+  SYMOD_INVALID_REQUIREMENT_SIZE_PLUGIN_PATH="$<TARGET_FILE:symod_invalid_requirement_size_test_plugin>"
+  SYMOD_INVALID_RELEASE_REQUIREMENT_FLAGS_PLUGIN_PATH="$<TARGET_FILE:symod_invalid_release_requirement_flags_test_plugin>"
+  SYMOD_INVALID_PLUGIN_PATH="$<TARGET_FILE:symod_invalid_test_plugin>"
+  SYMOD_INCOMPATIBLE_PLUGIN_PATH="$<TARGET_FILE:symod_incompatible_test_plugin>"
+  SYMOD_FAILING_LIFECYCLE_PLUGIN_PATH="$<TARGET_FILE:symod_failing_lifecycle_test_plugin>"
+  SYMOD_FAILING_STOP_PLUGIN_PATH="$<TARGET_FILE:symod_failing_stop_test_plugin>"
+  SYMOD_THROWING_START_PLUGIN_PATH="$<TARGET_FILE:symod_throwing_start_test_plugin>"
+  SYMOD_THROWING_STOP_PLUGIN_PATH="$<TARGET_FILE:symod_throwing_stop_test_plugin>"
+  SYMOD_SHUTDOWN_A_PLUGIN_PATH="$<TARGET_FILE:symod_shutdown_a_test_plugin>"
+  SYMOD_SHUTDOWN_B_PLUGIN_PATH="$<TARGET_FILE:symod_shutdown_b_test_plugin>"
+  SYMOD_SHUTDOWN_FAILING_B_PLUGIN_PATH="$<TARGET_FILE:symod_shutdown_failing_b_test_plugin>"
+  SYMOD_SHUTDOWN_C_PLUGIN_PATH="$<TARGET_FILE:symod_shutdown_c_test_plugin>"
+)
+add_dependencies(symod_tests
+  symod_stateful_reload_v1_test_plugin
+  symod_stateful_downgrade_v25_test_plugin
+  symod_stateful_downgrade_v24_test_plugin
+  symod_stateful_downgrade_v23_test_plugin
+  symod_stateful_reload_v2_test_plugin
+  symod_stateful_reload_schema_v2_test_plugin
+  symod_stateful_reload_short_write_v1_test_plugin
+  symod_stateful_reload_rollback_import_failure_v1_test_plugin
+  symod_stateful_reload_rollback_import_failure_candidate_test_plugin
+  symod_reload_v1_test_plugin
+  symod_reload_v2_test_plugin
+  symod_reload_failing_stop_v1_test_plugin
+  symod_reload_stop_failure_candidate_test_plugin
+  symod_reload_start_failure_candidate_test_plugin
+  symod_reload_rollback_failure_v1_test_plugin
+  symod_reload_rollback_failure_candidate_test_plugin
+  symod_reload_missing_dependency_test_plugin
+  symod_reload_version_mismatch_test_plugin
+  symod_reload_reverse_dependent_incompatible_provider_test_plugin
+  symod_valid_test_plugin
+  symod_invalid_compatibility_api_test_plugin
+  symod_throwing_compatibility_test_plugin
+  symod_dependent_test_plugin
+  symod_dependency_graph_a_test_plugin
+  symod_dependency_graph_b_test_plugin
+  symod_dependency_graph_c_test_plugin
+  symod_dependency_graph_d_test_plugin
+  symod_empty_dependency_test_plugin
+  symod_null_dependency_array_test_plugin
+  symod_null_dependency_entry_test_plugin
+  symod_self_dependent_test_plugin
+  symod_cycle_a_test_plugin
+  symod_cycle_b_test_plugin
+  symod_duplicate_dependency_test_plugin
+  symod_contract_version_provider_test_plugin
+  symod_contract_version_min_unsatisfied_test_plugin
+  symod_contract_version_exact_lower_test_plugin
+  symod_contract_version_exact_higher_test_plugin
+  symod_contract_version_exact_match_test_plugin
+  symod_combined_version_plugin_mismatch_test_plugin
+  symod_combined_version_contract_mismatch_test_plugin
+  symod_combined_version_match_test_plugin
+  symod_plugin_version_min_unsatisfied_test_plugin
+  symod_plugin_version_exact_lower_test_plugin
+  symod_plugin_version_exact_higher_test_plugin
+  symod_plugin_version_exact_match_test_plugin
+  symod_unversioned_provider_test_plugin
+  symod_plugin_version_min_missing_provider_version_test_plugin
+  symod_attributed_unversioned_provider_test_plugin
+  symod_plugin_version_min_nonmatching_attribute_test_plugin
+  symod_invalid_requirement_abi_test_plugin
+  symod_null_descriptor_test_plugin
+  symod_null_start_callback_test_plugin
+  symod_null_stop_callback_test_plugin
+  symod_null_plugin_id_test_plugin
+  symod_empty_plugin_id_test_plugin
+  symod_null_plugin_name_test_plugin
+  symod_invalid_requirement_size_test_plugin
+  symod_invalid_release_requirement_flags_test_plugin
+  symod_invalid_test_plugin
+  symod_incompatible_test_plugin
+  symod_failing_lifecycle_test_plugin
+  symod_failing_stop_test_plugin
+  symod_throwing_start_test_plugin
+  symod_throwing_stop_test_plugin
+  symod_shutdown_a_test_plugin
+  symod_shutdown_b_test_plugin
+  symod_shutdown_failing_b_test_plugin
+  symod_shutdown_c_test_plugin
+)
+
+list(APPEND CMAKE_MODULE_PATH "${catch2_SOURCE_DIR}/extras" "${Catch2_SOURCE_DIR}/extras")
+if(TARGET Catch2::Catch2WithMain AND NOT COMMAND catch_discover_tests)
+  get_target_property(_catch_source_dir Catch2::Catch2 SOURCE_DIR)
+  list(APPEND CMAKE_MODULE_PATH "${_catch_source_dir}/extras" "${_catch_source_dir}/../extras" "${Catch2_DIR}")
+endif()
+include(Catch)
+catch_discover_tests(symod_tests)
+
+add_test(
+  NAME "tsan configuration is supported"
+  COMMAND ${CMAKE_COMMAND}
+    -DSYMOD_SOURCE_DIR=${PROJECT_SOURCE_DIR}
+    -DSYMOD_BINARY_DIR=${CMAKE_CURRENT_BINARY_DIR}/tsan-configure-contract
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tsan_configure_contract.cmake
+)
+
+add_test(
+  NAME "asan and ubsan instrumentation is supported"
+  COMMAND ${CMAKE_COMMAND}
+    -DSYMOD_SOURCE_DIR=${PROJECT_SOURCE_DIR}
+    -DSYMOD_BINARY_DIR=${CMAKE_CURRENT_BINARY_DIR}/asan-ubsan-configure-contract
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/asan_ubsan_configure_contract.cmake
+)
+
+add_executable(symod_operation_id_uniqueness_contract operation_id_uniqueness_contract.cpp)
+target_link_libraries(symod_operation_id_uniqueness_contract PRIVATE SyMod::symod)
+add_test(
+  NAME "structured observability operation ids are process-wide unique across domains"
+  COMMAND symod_operation_id_uniqueness_contract
+)
+
+add_test(
+  NAME "verification script runs the full suite under asan and ubsan"
+  COMMAND ${CMAKE_COMMAND}
+    -DSYMOD_SOURCE_DIR=${PROJECT_SOURCE_DIR}
+    -DSYMOD_BINARY_DIR=${CMAKE_CURRENT_BINARY_DIR}/asan-ubsan-verify-script-contract
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/asan_ubsan_verify_script_contract.cmake
+)
+
+add_test(
+  NAME "verification script exposes a dedicated repeated stress gate"
+  COMMAND ${CMAKE_COMMAND}
+    -DSYMOD_SOURCE_DIR=${PROJECT_SOURCE_DIR}
+    -DSYMOD_BINARY_DIR=${CMAKE_CURRENT_BINARY_DIR}/stress-verify-script-contract
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/stress_verify_script_contract.cmake
+)
+
+
+
+if(SYMOD_ENABLE_WORKERS_ISOLATION)
+  add_executable(symod_wire_contract wire_contract.cpp)
+  target_link_options(symod_wire_contract PRIVATE
+    LINKER:--wrap=poll LINKER:--wrap=send LINKER:--wrap=recv)
+  if(SYMOD_ENABLE_COVERAGE)
+    target_link_libraries(symod_wire_contract PRIVATE symod_coverage)
+  endif()
+  add_test(NAME "Workers IPC wire handles timeouts interruptions and closed peers"
+    COMMAND symod_wire_contract)
+  target_sources(symod_tests PRIVATE workers_isolation_tests.cpp)
+  if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND NOT BUILD_SHARED_LIBS)
+    target_sources(symod_tests PRIVATE workers_faults.cpp)
+    target_compile_definitions(symod_tests PRIVATE SYMOD_WORKERS_FAULTS)
+    target_link_options(symod_tests PRIVATE LINKER:--wrap=socketpair LINKER:--wrap=send LINKER:--wrap=pread)
+  endif()
+  target_link_libraries(symod_tests PRIVATE SyMod::workers_isolation OpenSSL::Crypto)
+  target_compile_definitions(symod_tests PRIVATE
+    SYMOD_WORKERS_VERIFIER_PATH="$<TARGET_FILE:symod_trust_verifier>")
+  add_dependencies(symod_tests symod_trust_verifier)
+endif()
+
+add_test(NAME "Workers verification script propagates integration configuration"
+  COMMAND ${CMAKE_COMMAND}
+    -DSYMOD_SOURCE_DIR=${PROJECT_SOURCE_DIR}
+    -DSYMOD_BINARY_DIR=${CMAKE_CURRENT_BINARY_DIR}/workers-verify-contract
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/workers_verify_script_contract.cmake)
+
+add_test(NAME "coverage summary combines compiled copies without hiding uncovered lines"
+  COMMAND ${CMAKE_COMMAND}
+    -DSYMOD_SOURCE_DIR=${PROJECT_SOURCE_DIR}
+    -DSYMOD_BINARY_DIR=${CMAKE_CURRENT_BINARY_DIR}/coverage-summary-contract
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/coverage_summary_contract.cmake)
+
+# Exercise fail-closed paths that require operating-system or crypto failures.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND NOT BUILD_SHARED_LIBS)
+  add_executable(symod_production_fault_contract production_fault_contract.cpp)
+  target_link_libraries(symod_production_fault_contract PRIVATE SyMod::symod)
+  target_link_options(symod_production_fault_contract PRIVATE
+    LINKER:--wrap=fcntl LINKER:--wrap=read LINKER:--wrap=write)
+  if(SYMOD_BUILD_OPENSSL_TRUST_BACKEND)
+    target_compile_definitions(symod_production_fault_contract PRIVATE SYMOD_FAULT_OPENSSL)
+    target_link_libraries(symod_production_fault_contract PRIVATE SyMod::openssl_trust_backend OpenSSL::Crypto)
+    target_link_options(symod_production_fault_contract PRIVATE
+      LINKER:--wrap=EVP_DigestInit_ex LINKER:--wrap=EVP_DigestUpdate LINKER:--wrap=EVP_DigestFinal_ex)
+  endif()
+  add_test(NAME "production snapshot and digest failures reject safely" COMMAND symod_production_fault_contract)
+endif()
+
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND NOT BUILD_SHARED_LIBS)
+  add_executable(symod_manager_allocation_contract manager_allocation_contract.cpp)
+  target_link_libraries(symod_manager_allocation_contract PRIVATE SyMod::symod)
+  target_link_options(symod_manager_allocation_contract PRIVATE LINKER:--wrap=_Znwm)
+  target_compile_definitions(symod_manager_allocation_contract PRIVATE
+    SYMOD_VALID_PLUGIN_PATH="$<TARGET_FILE:symod_valid_test_plugin>")
+  add_dependencies(symod_manager_allocation_contract symod_valid_test_plugin)
+  add_test(NAME "plugin registration rolls back after allocation failures"
+    COMMAND symod_manager_allocation_contract)
+endif()
+
+add_test(NAME "verification all handles gate failures in any build directory"
+  COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/verify_all_contract.sh"
+    "${PROJECT_SOURCE_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/verify-all-contract")

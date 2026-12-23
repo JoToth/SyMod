@@ -1,0 +1,13 @@
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  return()
+endif()
+add_library(symod_unload_probe MODULE plugin.cpp)
+target_include_directories(symod_unload_probe PRIVATE "${PROJECT_SOURCE_DIR}/include")
+set_target_properties(symod_unload_probe PROPERTIES PREFIX "")
+add_executable(symod_unload_evidence main.cpp)
+target_link_libraries(symod_unload_evidence PRIVATE SyMod::symod ${CMAKE_DL_LIBS})
+if(SYMOD_BUILD_TESTS)
+  add_test(NAME "unload removes loader image and kernel mappings after last owner"
+    COMMAND symod_unload_evidence $<TARGET_FILE:symod_unload_probe>)
+  set_tests_properties("unload removes loader image and kernel mappings after last owner" PROPERTIES TIMEOUT 20)
+endif()

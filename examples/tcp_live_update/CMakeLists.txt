@@ -1,0 +1,28 @@
+foreach(role IN ITEMS server client)
+  foreach(version RANGE 1 2)
+    add_library(symod_tcp_${role}_v${version} MODULE plugin.cpp)
+    target_link_libraries(symod_tcp_${role}_v${version} PRIVATE SyMod::symod)
+    target_compile_definitions(symod_tcp_${role}_v${version} PRIVATE DEMO_VERSION=${version})
+    if(role STREQUAL "server")
+      target_compile_definitions(symod_tcp_${role}_v${version} PRIVATE SERVER_PLUGIN)
+    endif()
+    set_target_properties(symod_tcp_${role}_v${version} PROPERTIES PREFIX "")
+  endforeach()
+endforeach()
+add_executable(symod_tcp_server server.cpp)
+add_executable(symod_tcp_client client.cpp)
+foreach(target IN ITEMS symod_tcp_server symod_tcp_client)
+  target_link_libraries(${target} PRIVATE SyMod::symod ${CMAKE_DL_LIBS})
+endforeach()
+if(SYMOD_BUILD_TESTS)
+  add_executable(symod_tcp_stream_contract stream_contract.cpp)
+  target_compile_features(symod_tcp_stream_contract PRIVATE cxx_std_20)
+  target_link_libraries(symod_tcp_stream_contract PRIVATE ${CMAKE_DL_LIBS})
+  add_test(NAME "TCP stream frames survive fragmentation and coalescing" COMMAND symod_tcp_stream_contract)
+  add_test(NAME "TCP live update preserves the client server connection"
+    COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/run.sh
+      $<TARGET_FILE:symod_tcp_server> $<TARGET_FILE:symod_tcp_client>
+      $<TARGET_FILE:symod_tcp_server_v1> $<TARGET_FILE:symod_tcp_server_v2>
+      $<TARGET_FILE:symod_tcp_client_v1> $<TARGET_FILE:symod_tcp_client_v2>)
+  set_tests_properties("TCP live update preserves the client server connection" PROPERTIES TIMEOUT 40)
+endif()

@@ -1,0 +1,15 @@
+execute_process(COMMAND "${EXAMPLE}" "${V1}" "${V2}" "${V3}"
+  RESULT_VARIABLE result OUTPUT_VARIABLE output ERROR_VARIABLE errors TIMEOUT 35)
+if(NOT result STREQUAL "0")
+  message(FATAL_ERROR "Live update demo failed: ${result}\n${output}\n${errors}")
+endif()
+set(previous -1)
+foreach(marker IN ITEMS "v1 serving requests output=14" "v2 committed state preserved output=21"
+    "v3 start failed; rollback to v2 verified" "live update demo PASS; shutdown complete")
+  string(FIND "${output}" "${marker}" position)
+  if(position LESS_EQUAL previous)
+    message(FATAL_ERROR "Missing or unordered marker: ${marker}\n${output}")
+  endif()
+  set(previous ${position})
+endforeach()
+message(STATUS "${output}")

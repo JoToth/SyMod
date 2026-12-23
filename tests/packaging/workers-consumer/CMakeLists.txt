@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.25)
+project(SyModWorkersConsumer LANGUAGES CXX)
+find_package(SyMod CONFIG REQUIRED)
+if(NOT SyMod_HAS_WORKERS_ISOLATION)
+  message(FATAL_ERROR "Installed SyMod lacks Workers isolation")
+endif()
+add_executable(symod_workers_consumer main.cpp)
+target_link_libraries(symod_workers_consumer PRIVATE SyMod::workers_isolation)
