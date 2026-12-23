@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.25)
+project(SyModCoreConsumer LANGUAGES CXX)
+
+set(SYMOD_REQUEST_UNAVAILABLE_COMPONENT "" CACHE STRING "Require an unavailable component")
+option(SYMOD_EXPLICIT_CORE "Request only the core component" ON)
+if(SYMOD_REQUEST_UNAVAILABLE_COMPONENT)
+  find_package(SyMod CONFIG REQUIRED COMPONENTS ${SYMOD_REQUEST_UNAVAILABLE_COMPONENT})
+elseif(SYMOD_EXPLICIT_CORE)
+  find_package(SyMod CONFIG REQUIRED COMPONENTS core)
+else()
+  find_package(SyMod CONFIG REQUIRED)
+endif()
+
+if(TARGET SyMod::openssl_trust_backend OR TARGET SyMod::workers_isolation)
+  message(FATAL_ERROR "Unavailable optional components were imported")
+endif()
+add_executable(core_consumer ../consumer/main.cpp)
+target_link_libraries(core_consumer PRIVATE SyMod::symod)

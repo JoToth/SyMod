@@ -47,15 +47,22 @@ or downloadable during configuration.
 Core-only consumption:
 
 ```cmake
-find_package(SyMod 1.0 CONFIG REQUIRED)
+find_package(SyMod 1.0 CONFIG REQUIRED COMPONENTS core)
 target_link_libraries(my_target PRIVATE SyMod::symod)
 ```
 
 When built with `SYMOD_BUILD_OPENSSL_TRUST_BACKEND=ON`, the installed package additionally exports:
 
 ```cmake
+find_package(SyMod 1.0 CONFIG REQUIRED COMPONENTS openssl_trust_backend)
 target_link_libraries(my_target PRIVATE SyMod::openssl_trust_backend)
 ```
+
+For the Workers adapter, request `COMPONENTS workers_isolation` and link
+`SyMod::workers_isolation`. Optional components may be requested with
+`OPTIONAL_COMPONENTS`. Without a component list, SyMod imports available
+components when their dependencies can be found, preserving the 1.0 default
+usage. Requesting only `core` skips optional dependency searches entirely.
 
 The core `SyMod::symod` target has no OpenSSL link dependency. With the backend disabled, the concrete backend target and header are omitted from the installed SDK.
 
