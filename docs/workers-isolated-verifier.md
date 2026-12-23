@@ -19,7 +19,8 @@ ctest --test-dir build --output-on-failure
 cmake --install build --prefix /trusted/symod
 ~~~
 
-Link `SyMod::workers_isolation`. Supply the absolute installed
+Request `find_package(SyMod CONFIG REQUIRED COMPONENTS workers_isolation)`
+and link `SyMod::workers_isolation`. Supply the absolute installed
 `libexec/symod/symod_trust_verifier` path (adjust for GNUInstallDirs), a
 host-controlled DER root, and an envelope resolver via
 `WorkersAdmissionOptions`. Install the helper, Workers library and launcher

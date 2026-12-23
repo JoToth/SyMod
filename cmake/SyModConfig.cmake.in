@@ -1,17 +1,41 @@
 @PACKAGE_INIT@
 
-include(CMakeFindDependencyMacro)
-
 set(SyMod_HAS_OPENSSL_TRUST_BACKEND @SYMOD_PACKAGE_HAS_OPENSSL_TRUST_BACKEND@)
-if(SyMod_HAS_OPENSSL_TRUST_BACKEND)
-  find_dependency(OpenSSL 3 COMPONENTS Crypto)
-endif()
-
 set(SyMod_HAS_WORKERS_ISOLATION @SYMOD_ENABLE_WORKERS_ISOLATION@)
-if(SyMod_HAS_WORKERS_ISOLATION)
-  find_dependency(Workers 1.0.0 EXACT CONFIG)
-endif()
 
 include("${CMAKE_CURRENT_LIST_DIR}/SyModTargets.cmake")
+set(SyMod_core_FOUND TRUE)
+set(SyMod_openssl_trust_backend_FOUND FALSE)
+set(SyMod_workers_isolation_FOUND FALSE)
 
+# Preserve the 1.0 default behavior when dependencies are available. An
+# explicit core component performs no optional dependency searches.
+set(_SyMod_components "${SyMod_FIND_COMPONENTS}")
+if(NOT _SyMod_components)
+  set(_SyMod_components core openssl_trust_backend workers_isolation)
+endif()
+
+if("openssl_trust_backend" IN_LIST _SyMod_components AND SyMod_HAS_OPENSSL_TRUST_BACKEND)
+  find_package(OpenSSL 3 QUIET COMPONENTS Crypto)
+  if(OpenSSL_FOUND)
+    include("${CMAKE_CURRENT_LIST_DIR}/SyModOpenSSLTargets.cmake")
+    set(SyMod_openssl_trust_backend_FOUND TRUE)
+  endif()
+endif()
+
+if("workers_isolation" IN_LIST _SyMod_components AND SyMod_HAS_WORKERS_ISOLATION)
+  find_package(Workers 1.0.0 EXACT QUIET CONFIG)
+  if(Workers_FOUND)
+    include("${CMAKE_CURRENT_LIST_DIR}/SyModWorkersTargets.cmake")
+    set(SyMod_workers_isolation_FOUND TRUE)
+  endif()
+endif()
+
+foreach(_SyMod_component IN LISTS SyMod_FIND_COMPONENTS)
+  if(NOT SyMod_${_SyMod_component}_FOUND AND SyMod_FIND_REQUIRED_${_SyMod_component})
+    set(SyMod_NOT_FOUND_MESSAGE "Required SyMod component '${_SyMod_component}' is unavailable or its dependencies could not be found.")
+  endif()
+endforeach()
 check_required_components(SyMod)
+unset(_SyMod_components)
+unset(_SyMod_component)

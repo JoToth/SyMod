@@ -1,3 +1,16 @@
+# SyMod 1.0.1
+
+## Package configuration
+
+- Separate core, OpenSSL and Workers CMake exports.
+- Allow core consumers to configure without optional dependencies.
+- Support explicit `core`, `openssl_trust_backend` and `workers_isolation` components.
+- Add installed-consumer checks for missing optional dependencies.
+
+Plugin ABI remains 1. See the historical 1.0.0 notes below.
+
+---
+
 # SyMod 1.0.0
 
 SyMod 1.0.0 is the first public release of the Linux C++20 plugin framework.

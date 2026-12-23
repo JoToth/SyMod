@@ -69,6 +69,29 @@ cmake --build "$exact_build" --parallel "$verify_jobs"
 "$exact_build/symod_downstream_consumer"
 "$exact_build/symod_downstream_trust_consumer"
 
+# A full installation must also support core consumers without optional SDKs.
+for core_mode in explicit default; do
+  core_consumer_build="$build_root/consumer-core-$core_mode"
+  explicit_core=ON
+  [[ "$core_mode" == explicit ]] || explicit_core=OFF
+  cmake -S "$root/tests/packaging/core-consumer" -B "$core_consumer_build" \
+    -DCMAKE_PREFIX_PATH="$prefix;$dependency_prefixes" \
+    -DCMAKE_DISABLE_FIND_PACKAGE_OpenSSL=TRUE \
+    -DCMAKE_DISABLE_FIND_PACKAGE_Workers=TRUE \
+    -DSYMOD_EXPLICIT_CORE="$explicit_core"
+  cmake --build "$core_consumer_build" --parallel "$verify_jobs"
+  "$core_consumer_build/core_consumer"
+done
+for component in openssl_trust_backend workers_isolation; do
+  if cmake -S "$root/tests/packaging/core-consumer" -B "$build_root/consumer-missing-$component" \
+    -DCMAKE_PREFIX_PATH="$prefix;$dependency_prefixes" \
+    -DCMAKE_DISABLE_FIND_PACKAGE_OpenSSL=TRUE \
+    -DCMAKE_DISABLE_FIND_PACKAGE_Workers=TRUE \
+    -DSYMOD_REQUEST_UNAVAILABLE_COMPONENT="$component"; then
+    echo "SyMod package acceptance FAIL: required missing component $component was accepted" >&2
+    exit 1
+  fi
+done
 
 core_only_root="$build_root/core-only"
 core_only_provider="$core_only_root/provider"
@@ -95,7 +118,7 @@ if [[ -z "$core_only_targets_file" ]]; then
   echo "SyMod package acceptance FAIL: core-only package did not install SyModTargets.cmake" >&2
   exit 1
 fi
-if grep -q 'SyMod::openssl_trust_backend' "$core_only_targets_file"; then
+if find "$core_only_prefix" -name 'SyModOpenSSLTargets.cmake' -print -quit | grep -q .; then
   echo "SyMod package acceptance FAIL: OpenSSL backend target exported while component is disabled" >&2
   exit 1
 fi

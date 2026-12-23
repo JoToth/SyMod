@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(SyMod VERSION 1.0.0 LANGUAGES CXX)
+project(SyMod VERSION 1.0.1 LANGUAGES CXX)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -146,7 +146,7 @@ if(SYMOD_ENABLE_WORKERS_ISOLATION)
   target_compile_features(symod_trust_verifier PRIVATE cxx_std_20)
   target_link_options(symod_trust_verifier PRIVATE -static)
   target_link_libraries(symod_trust_verifier PRIVATE "${SYMOD_CRYPTO_STATIC}" ${_crypto_extra} Threads::Threads ${CMAKE_DL_LIBS})
-  install(TARGETS symod_workers_isolation EXPORT SyModTargets
+  install(TARGETS symod_workers_isolation EXPORT SyModWorkersTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
   install(TARGETS symod_trust_verifier RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/symod)
 endif()
@@ -238,7 +238,7 @@ set(SYMOD_PACKAGE_HAS_OPENSSL_TRUST_BACKEND OFF)
 if(TARGET symod_openssl_trust_backend)
   set(SYMOD_PACKAGE_HAS_OPENSSL_TRUST_BACKEND ON)
   install(TARGETS symod_openssl_trust_backend
-    EXPORT SyModTargets
+    EXPORT SyModOpenSSLTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
@@ -286,6 +286,14 @@ install(EXPORT SyModTargets
   NAMESPACE SyMod::
   DESTINATION "${SYMOD_CMAKE_INSTALL_DIR}"
 )
+if(TARGET symod_openssl_trust_backend)
+  install(EXPORT SyModOpenSSLTargets FILE SyModOpenSSLTargets.cmake
+    NAMESPACE SyMod:: DESTINATION "${SYMOD_CMAKE_INSTALL_DIR}")
+endif()
+if(TARGET symod_workers_isolation)
+  install(EXPORT SyModWorkersTargets FILE SyModWorkersTargets.cmake
+    NAMESPACE SyMod:: DESTINATION "${SYMOD_CMAKE_INSTALL_DIR}")
+endif()
 
 install(FILES
   "${CMAKE_CURRENT_BINARY_DIR}/SyModConfig.cmake"
